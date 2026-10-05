@@ -356,6 +356,20 @@ class PortfolioSeeder extends Seeder
                 'url' => 'https://www.nivea.com.br/',
                 'repository_url' => null,
             ],
+            [
+                'name' => 'Laboratório São Lucas',
+                'description' => 'Site institucional desenvolvido em PHP com WordPress, com páginas de apresentação do laboratório, serviços e informações de contato.',
+                'technologies' => ['PHP', 'WordPress'],
+                'url' => 'https://laboratoriosaolucas.com.br/',
+                'repository_url' => null,
+            ],
+            [
+                'name' => 'O Desafio do Galo',
+                'description' => 'Aplicação full stack em workspace orquestrado com frontend React (TypeScript + Vite + Tailwind CSS v4), backend Laravel 13 e banco MySQL 8.0, todos roteados por um proxy reverso Nginx.',
+                'technologies' => ['React', 'TypeScript', 'Vite', 'Tailwind CSS v4', 'Laravel 13', 'MySQL 8.0', 'Nginx'],
+                'url' => 'https://www.odesafiodogalo.com.br/',
+                'repository_url' => null,
+            ],
         ];
 
         foreach ($projects as $index => $project) {

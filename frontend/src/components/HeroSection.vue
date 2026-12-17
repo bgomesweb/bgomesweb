@@ -24,7 +24,7 @@ const whatsappUrl = computed(() => {
 
     <div class="relative mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-[2fr_1fr] md:items-center">
       <div>
-        <p class="section-eyebrow mb-4">Tech Lead & Desenvolvedor Backend PHP</p>
+        <p class="section-eyebrow mb-4">Forward Deployed Engineer · Adobe Commerce · IA</p>
         <h1 class="text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-6xl">
           {{ profile?.name ?? 'Bruno Gomes da Silva' }}
         </h1>
@@ -32,8 +32,8 @@ const whatsappUrl = computed(() => {
           {{ profile?.title }}
         </p>
         <p class="mt-4 max-w-2xl text-slate-400">
-          {{ profile?.location }} · Mais de 10 anos de experiência com PHP, Adobe Commerce
-          (Magento 2), Laravel e Vue.js.
+          {{ profile?.location }} · Mais de 10 anos levando soluções do problema do cliente à
+          produção, com foco em Adobe Commerce (Magento 2) e IA.
         </p>
 
         <div class="mt-10 flex flex-wrap gap-4">
@@ -58,7 +58,7 @@ const whatsappUrl = computed(() => {
             href="#certificacao"
             class="inline-flex items-center gap-2 rounded-full border border-brand-400/40 px-6 py-3 font-semibold text-brand-300 transition-colors hover:bg-brand-500/10"
           >
-            Ver certificação Adobe
+            Ver certificações Adobe
           </a>
         </div>
 

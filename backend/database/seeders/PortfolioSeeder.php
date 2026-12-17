@@ -32,8 +32,8 @@ class PortfolioSeeder extends Seeder
             ['email' => 'bgomesweb@gmail.com'],
             [
                 'name' => 'Bruno Gomes da Silva',
-                'title' => 'Tech Lead & Desenvolvedor Backend PHP | Adobe Commerce (Magento 2) | Laravel | Adobe Certified Expert',
-                'summary' => 'Desenvolvedor de Software e Tech Lead com mais de 10 anos de experiência em desenvolvimento web, especializado em PHP, Adobe Commerce (Magento 2) e Laravel. Adobe Certified Expert - Adobe Commerce Developer, com histórico consolidado na liderança de equipes técnicas, definição de arquitetura de software e entrega de soluções de e-commerce escaláveis, robustas e de alta performance. Experiência em desenvolvimento full stack (Vue.js, React, JavaScript, HTML5, CSS3), integrações via APIs REST e GraphQL, bancos de dados relacionais (MySQL, PostgreSQL, MariaDB) e boas práticas de engenharia de software (Clean Code, SOLID, TDD, Design Patterns, Clean Architecture). Atuação em metodologias ágeis (Scrum/Kanban), Git/Gitflow, CI/CD e DevOps, com foco em performance, escalabilidade e geração de valor para o negócio.',
+                'title' => 'Forward Deployed Engineer & Tech Lead | Adobe Commerce (Magento 2) | IA | Adobe Certified Expert & Professional',
+                'summary' => "Tech Lead e Forward Deployed Engineer (FDE) especializado em Adobe Commerce (Magento 2), com mais de 10 anos de experiência em desenvolvimento web. Atuo próximo ao cliente e ao negócio: entendo o problema na origem, desenho a arquitetura e entrego a solução do zero ao go-live, com módulos customizados, integrações com ERPs e marketplaces, pagamentos, frete e upgrades de versão em operações no Brasil e na América Latina.\n\nVenho direcionando essa experiência para Inteligência Artificial, com MBA em Data Science, IA e Analytics pela USP/Esalq (em andamento) e certificação técnica em IA Generativa, para aplicar IA a problemas reais de e-commerce.\n\nAdobe Certified Expert e Adobe Certified Professional - Adobe Commerce Developer. Base sólida em PHP, Laravel, Vue.js, APIs REST e GraphQL, Clean Code, SOLID, TDD e CI/CD, com liderança de equipes técnicas em ambientes ágeis.",
                 'location' => 'Barueri, SP, Brasil',
                 'phone' => '(19) 99897-0090',
                 'whatsapp' => '5519998970090',
@@ -55,9 +55,10 @@ class PortfolioSeeder extends Seeder
                 'end_date' => null,
                 'is_current' => true,
                 'highlights' => [
-                    'Atuo como Tech Lead e Desenvolvedor Backend em Adobe Commerce (Magento 2) com PHP, liderando equipe técnica, definindo arquitetura e garantindo entregas de soluções de e-commerce escaláveis, robustas e de alta performance.',
-                    'Responsável pela gestão de projetos, planejamento de demandas e acompanhamento de prazos, alinhando times multidisciplinares com foco em eficiência operacional e resultado de negócio.',
-                    'Desenvolvo soluções customizadas (plugins, observers, preferences) e integrações com APIs, aplicando Clean Code, SOLID e TDD para garantir qualidade e manutenibilidade.',
+                    'Lidero tecnicamente projetos Adobe Commerce (Magento 2), definindo arquitetura e garantindo entregas de e-commerce escaláveis, robustas e de alta performance.',
+                    'Atuo no modelo Forward Deployed Engineer: próximo ao cliente, traduzindo necessidades de negócio em soluções técnicas e conduzindo a entrega da descoberta ao go-live.',
+                    'Desenvolvo módulos customizados (plugins, observers, preferences) e integrações com ERPs, marketplaces e APIs, aplicando Clean Code, SOLID e TDD.',
+                    'Faço a gestão de demandas e prazos, alinhando times multidisciplinares com foco em eficiência operacional e resultado de negócio.',
                     'Atuação complementar com Laravel no backend e Vue.js no frontend, contribuindo para aplicações modernas com foco em performance e experiência do usuário.',
                 ],
             ],
@@ -184,6 +185,20 @@ class PortfolioSeeder extends Seeder
                 'sort_order' => 0,
             ],
         );
+
+        Certification::query()->updateOrCreate(
+            ['name' => 'Adobe Certified Professional - Adobe Commerce Developer'],
+            [
+                'issuer' => 'Adobe Digital Experience Certification Program',
+                'issued_at' => '2026-12-05',
+                'expires_at' => '2028-12-05',
+                'credential_url' => null,
+                'file_path' => 'documents/adobe-certified-professional-adobe-commerce-developer.pdf',
+                'featured' => true,
+                'description' => 'Certificação internacional que valida o conhecimento em desenvolvimento na plataforma Adobe Commerce (Magento 2): arquitetura, customização de módulos e boas práticas da plataforma.',
+                'sort_order' => 1,
+            ],
+        );
     }
 
     private function seedComplementaryCertificates(): void
@@ -227,6 +242,9 @@ class PortfolioSeeder extends Seeder
     private function seedSkillGroups(): void
     {
         $skillGroups = [
+            'Adobe Commerce' => ['Magento 2', 'Módulos customizados', 'Plugins, Observers e Preferences', 'Upgrade de versão', 'Checkout, Pagamentos e Frete'],
+            'Forward Deployed Engineering' => ['Imersão no contexto do cliente', 'Do zero ao go-live', 'Integração com ERPs e Marketplaces', 'Tradução de negócio em solução técnica'],
+            'IA & Dados' => ['IA Generativa', 'Machine Learning', 'Data Science', 'Analytics'],
             'Linguagens & Frameworks' => ['PHP', 'Laravel (Eloquent ORM, Migrations)', 'Adobe Commerce / Magento 2', 'WordPress'],
             'Frontend' => ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'jQuery', 'Bootstrap', 'Tailwind CSS', 'Vue.js', 'React'],
             'APIs & Integrações' => ['RESTful APIs', 'GraphQL', 'Integração de sistemas e plugins customizados'],

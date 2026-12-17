@@ -7,13 +7,19 @@ const props = defineProps<{
   complementaryCertificates: ComplementaryCertificate[]
 }>()
 
-const featuredCertification = computed(
-  () => props.certifications.find((certification) => certification.featured) ?? null,
+const featuredCertifications = computed(() =>
+  props.certifications.filter((certification) => certification.featured),
 )
 
 const otherCertifications = computed(() =>
   props.certifications.filter((certification) => !certification.featured),
 )
+
+// Nomes da Adobe seguem o padrão "<nível> - <trilha>".
+function splitName(name: string): { level: string; track: string } {
+  const [level, ...rest] = name.split(' - ')
+  return rest.length ? { level, track: rest.join(' - ') } : { level: 'Certificação', track: name }
+}
 
 function formatDate(value: string | null): string {
   if (!value) return ''
@@ -35,70 +41,67 @@ function formatDate(value: string | null): string {
       <p class="section-eyebrow mb-3 text-center">Destaque</p>
       <h2 class="section-heading mb-12 text-center">Certificação Adobe</h2>
 
-      <div
-        v-if="featuredCertification"
-        class="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-[#ED1C24]/30 bg-gradient-to-br from-[#ED1C24]/10 via-white/5 to-transparent p-1 shadow-2xl shadow-black/40"
-      >
-        <div class="rounded-[calc(1.5rem-4px)] bg-slate-950/80 p-8 sm:p-10">
-          <div class="flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+      <div class="grid gap-6 md:grid-cols-2">
+        <article
+          v-for="certification in featuredCertifications"
+          :key="certification.id"
+          class="rounded-3xl border border-[#ED1C24]/30 bg-gradient-to-br from-[#ED1C24]/10 via-white/5 to-transparent p-1 shadow-2xl shadow-black/40"
+        >
+          <div class="flex h-full flex-col rounded-[calc(1.5rem-4px)] bg-slate-950/80 p-8">
             <div
-              class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-[#ED1C24] text-2xl font-black text-white"
+              class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#ED1C24] text-2xl font-black text-white"
             >
               Ai
             </div>
-            <div>
-              <span
-                class="inline-block rounded-full bg-[#ED1C24]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#ff6b6f]"
-              >
-                Adobe Certified Expert
-              </span>
-              <h3 class="mt-2 text-2xl font-bold text-white sm:text-3xl">
-                {{ featuredCertification.name }}
-              </h3>
-              <p class="mt-1 text-slate-400">{{ featuredCertification.issuer }}</p>
+            <span
+              class="mt-6 self-start rounded-full bg-[#ED1C24]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#ff6b6f]"
+            >
+              {{ splitName(certification.name).level }}
+            </span>
+            <h3 class="mt-2 text-2xl font-bold text-white">
+              {{ splitName(certification.name).track }}
+            </h3>
+            <p class="mt-1 text-slate-400">{{ certification.issuer }}</p>
+
+            <p v-if="certification.description" class="mt-6 text-slate-300">
+              {{ certification.description }}
+            </p>
+
+            <div class="mt-auto pt-8">
+              <dl class="grid grid-cols-2 gap-4 text-sm">
+                <div>
+                  <dt class="text-slate-500">Obtida em</dt>
+                  <dd class="font-semibold text-white">{{ formatDate(certification.issuedAt) }}</dd>
+                </div>
+                <div v-if="certification.expiresAt">
+                  <dt class="text-slate-500">Válida até</dt>
+                  <dd class="font-semibold text-white">{{ formatDate(certification.expiresAt) }}</dd>
+                </div>
+              </dl>
+
+              <div class="mt-8 flex flex-wrap gap-3">
+                <a
+                  v-if="certification.fileUrl"
+                  :href="certification.fileUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full bg-[#ED1C24] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
+                >
+                  Ver certificado (PDF)
+                </a>
+                <a
+                  v-if="certification.credentialUrl"
+                  :href="certification.credentialUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  Validar credencial
+                </a>
+              </div>
             </div>
           </div>
-
-          <p v-if="featuredCertification.description" class="mt-6 text-slate-300">
-            {{ featuredCertification.description }}
-          </p>
-
-          <dl class="mt-8 grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
-            <div>
-              <dt class="text-slate-500">Obtida em</dt>
-              <dd class="font-semibold text-white">
-                {{ formatDate(featuredCertification.issuedAt) }}
-              </dd>
-            </div>
-            <div v-if="featuredCertification.expiresAt">
-              <dt class="text-slate-500">Válida até</dt>
-              <dd class="font-semibold text-white">
-                {{ formatDate(featuredCertification.expiresAt) }}
-              </dd>
-            </div>
-          </dl>
-
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              v-if="featuredCertification.fileUrl"
-              :href="featuredCertification.fileUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full bg-[#ED1C24] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105"
-            >
-              Ver certificado (PDF)
-            </a>
-            <a
-              v-if="featuredCertification.credentialUrl"
-              :href="featuredCertification.credentialUrl"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Validar credencial
-            </a>
-          </div>
-        </div>
+        </article>
       </div>
 
       <div
